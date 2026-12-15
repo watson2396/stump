@@ -1,0 +1,15 @@
+[
+  {
+    "file": "src/main.c",
+    "arguments": [
+      "/usr/bin/gcc",
+      "-g",
+      "-std=c23",
+      "-o",
+      "build/stump",
+      "src/main.c"
+    ],
+    "directory": "/home/makuku/repos/personal/stump",
+    "output": "build/stump"
+  }
+]
