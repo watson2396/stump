@@ -30,7 +30,6 @@ static Record *record_init(Tuple *t, uint8_t record_seq)
 
 	Record *r = (Record*)malloc(sizeof(Record));
 
-	r->record_seq = record_seq;
 	r->record_ts = record_get_timestamp();
 	r->tuple.key = t->key;
 	r->tuple.val = t->val;
@@ -55,7 +54,7 @@ static Block *block_init()
 
 void block_destroy(Block *b)
 {
-	// free records, regardless of content, release memory
+	// free records, regardless of content
 	// freeing the memory for the Records
 	for (uint8_t i = 0; b->record_set_size < i; i++)
 	{

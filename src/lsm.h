@@ -12,12 +12,18 @@ typedef struct
 	uint16_t val;
 } Tuple;
 
+typedef struct
+{
+	Tuple* tuples;
+	uint8_t tuple_count_max;
+	uint8_t tuple_count_curr;
+} TupleList;
+
 // ? should this row focused or column focused? 
 typedef struct 
 {
-	Tuple tuple;
-	bool record_alive;
-	uint64_t record_seq;
+	TupleList* tuple_list;
+
 	int64_t record_ts;
 } Record;
 
@@ -26,12 +32,10 @@ typedef struct
 {
 	uint64_t block_id;
 
-	uint8_t record_set_size;
-	uint8_t record_set_cap;
+	uint8_t records_count_max;
+	uint8_t records_count_curr;
 
-
-
-	Record **record_set; // dynamic so keep last
+	Record **records; // dynamic so keep last
 } Block;
 
 typedef struct
