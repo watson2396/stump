@@ -16,16 +16,38 @@ typedef struct
 typedef struct 
 {
 	Tuple tuple;
-	uint64_t record_id;
+	bool record_alive;
+	uint64_t record_seq;
+	int64_t record_ts;
 } Record;
 
-// block contains records
 typedef struct 
+// building block (heh) of lsm-tree
 {
 	uint64_t block_id;
+
 	uint8_t record_set_size;
-	Record *record_set[]; // dynamic so keep last
+	uint8_t record_set_cap;
+
+
+	Record **record_set; // dynamic so keep last
 } Block;
+
+typedef struct
+// Metadata for lsm-tree and blocks that make it up
+{
+
+
+} Manifest;
+
+typedef struct
+{
+	Manifest *manifest;
+	Block *root_block;
+} LsmTree;
 
 int block_add_record(Block *b, Record *r);
 Block* block_create (Tuple* t_list, uint8_t t_size);
+void block_destroy(Block *b);
+
+
