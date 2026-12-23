@@ -3,6 +3,24 @@ It's not a log it's a stump
 
 I'm stumped.
 
+- [Milestones](#milestones)
+- [References](#references)
+- [Components](#components)
+
+## Milestones
+
+
+### Basic data structures  
+Just capture values, then print them out. Create basic functions for actions and call them directly for now. 
+No need for any parsing of commands this early.
+
+[ ] k/v int values
+[ ] memtable
+
+### Sort k/v in memory
+
+[ ] sort the k/v pairs in the memtable
+
 ## References
 
 
@@ -40,13 +58,5 @@ SSTable log (Log)
 - each level is a collection of blocks with *non-overlapping* key ranges
 - to compact, pick blocks from L(i) and merge with blocks in L(i+1)
 
-just capture values, then print them out try to print out schema of lsm tree.
-create basic functions for actions and call them directly for now. No need for any parsing of commands this early.  
-
-[ ] record k/v int values, something like a ledger
-    - ? what are the basic data structures for a lsm-tree?
-    - memory, log, table (disk)
-[ ] ????
-[ ] Arrow?
 
 
