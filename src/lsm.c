@@ -39,6 +39,7 @@ static Record *record_init(Tuple *t, uint8_t record_seq)
 static void record_destroy(Record *r)
 {
 	if (r == nullptr) return;
+
 	free(r);
 }
 
@@ -46,9 +47,9 @@ static Block *block_init()
 {
    Block* b = (Block*)malloc(sizeof(Block));
    b->block_id = 0;
-   b->record_set_size = RECORD_SET_MAX;
-   b->record_set = (Record **)malloc(RECORD_SET_MAX * sizeof(Record *));
-   b->record_set_cap = 0;
+   b->records_max_size = RECORD_SET_MAX;
+   b->records = (Record **)malloc(RECORD_SET_MAX * sizeof(Record *));
+   b->records_count_curr = 0;
    return b;
 }
 
@@ -56,11 +57,11 @@ void block_destroy(Block *b)
 {
 	// free records, regardless of content
 	// freeing the memory for the Records
-	for (uint8_t i = 0; b->record_set_size < i; i++)
+	for (uint8_t i = 0; b->records_max_size < i; i++)
 	{
-		record_destroy(b->record_set[i]);
+		record_destroy(b->records[i]);
 	}
-	free(b->record_set); // freeing memory for array of Record ptrs
+	free(b->records); // freeing memory for array of Record ptrs
 
 	free(b);
 	return;
@@ -68,13 +69,13 @@ void block_destroy(Block *b)
 
 int block_add_record(Block *b, Record *r)
 {
-	if (b->record_set_cap + 1 >= RECORD_SET_MAX)
+	if (b->records_count_curr + 1 >= RECORD_SET_MAX)
 	{
 		return -1;
 	}
 	
-	b->record_set[b->record_set_cap] = r;
-	b->record_set_cap++;
+	b->records[b->records_count_curr] = r;
+	b->records_count_curr++;
 
 	return 0;
 }

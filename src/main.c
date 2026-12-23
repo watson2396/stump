@@ -30,10 +30,10 @@ int main()
 		perror("block nullptr\n");
 	}
 
-	printf("block ptr: %p, block id: %lu, block record count: %u \n", block, block->block_id, block->record_set_cap);
+	printf("block ptr: %p, block id: %lu, block record count: %u \n", block, block->block_id, block->records_count_curr);
 	for (uint8_t i = 0; i < t_size; i++)
 	{
-		auto r = block->record_set[i];
+		auto r = block->records[i];
 		printf("record { seq: %lu, ts: %ld, tuple { key: %u, tuple value: %u } }\n", r->record_seq, r->record_ts, r->tuple.key, r->tuple.val);
 	}
 
